@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: novapay-compliance-policy
+  namespace: novapay
+data:
+  policy-name: "NovaPay Compliance Policy Gate"
+  application-domain: "digital-banking-demo"
+  require-automated-tests: "true"
+  require-sast-scan: "true"
+  require-dependency-scan: "true"
+  require-container-scan: "true"
+  require-deployment-evidence: "true"
+  require-rollback-strategy: "true"
+  require-incident-response-plan: "true"
+  require-compliance-matrix: "true"
+  require-errata-documentation: "true"
+  require-health-verification: "true"
+  require-readiness-verification: "true"
+  require-zero-downtime-strategy: "true"
+  require-audit-evidence: "true"
+  require-manual-production-approval: "true"
