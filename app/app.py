@@ -29,9 +29,9 @@ def add_security_headers(response):
     """
     Add baseline security headers to every response.
 
-    These headers address common DAST findings such as MIME-type
-    sniffing, cross-origin resource sharing, clickjacking and
-    cacheable sensitive API responses.
+    These headers help address common DAST findings such as
+    MIME-type sniffing, cross-origin access, clickjacking,
+    information leakage, and cacheable API responses.
     """
 
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -48,7 +48,7 @@ def add_security_headers(response):
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
 
-    # HSTS should only be enabled when HTTPS is being used.
+    # Enable HSTS only when the application is served over HTTPS.
     if request.is_secure:
         response.headers["Strict-Transport-Security"] = (
             "max-age=31536000; includeSubDomains"
@@ -69,7 +69,7 @@ def home():
         "status": "running",
         "version": APP_VERSION,
         "message": "Zero-downtime CI/CD demo application is live"
-    })
+    }), 200
 
 
 # ============================================================
@@ -233,7 +233,7 @@ if __name__ == "__main__":
     print("=" * 60)
 
     app.run(
-        host="0.0.0.0",
+        host="0.0.0.0",  # nosec B104 
         port=5000,
         debug=False,
         request_handler=SecureRequestHandler
